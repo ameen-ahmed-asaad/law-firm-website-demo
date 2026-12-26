@@ -36,6 +36,5 @@ The booking form sends to a placeholder address, so it does not deliver messages
 | `src/` | CSS, JavaScript, fonts and icons |
 | `tools/` | Checker, local server and image generators |
 
-Built with AI-assisted coding.
 
 Font: IBM Plex Sans Arabic (SIL OFL). Map data: Natural Earth (public domain).
