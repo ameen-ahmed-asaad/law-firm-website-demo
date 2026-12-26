@@ -1,0 +1,85 @@
+/* ============================================================
+   تأثيرات التمرير — تُضاف فقط عند تفعيل effects في site.config.js
+   أو عند بناء النسخة التجريبية (node build.js --preview).
+   كل شيء معطّل لمن يفضّل تقليل الحركة في إعدادات جهازه.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html.fx-on { scroll-behavior: smooth; }
+
+  /* شريط ذهبي رفيع يوضح مقدار التمرير */
+  .fx-progress {
+    position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 60; pointer-events: none;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+    transform: scaleX(0); transform-origin: right center;
+  }
+  html[dir="ltr"] .fx-progress { transform-origin: left center; }
+
+  /* الشريط العلوي يلتصق ويصغر بنعومة عند النزول */
+  .fx-on .site-header { position: sticky; top: 0; transition: box-shadow .45s var(--ease), background-color .45s var(--ease); }
+  .fx-on .site-header .header-bar { transition: min-height .45s var(--ease); }
+  .fx-on .site-header .brand .logo { transition: width .45s var(--ease); }
+  .fx-on .site-header.is-scrolled { background: rgba(15, 35, 64, .95); box-shadow: 0 10px 30px rgba(6, 16, 32, .28); }
+  .fx-on .site-header.is-scrolled .header-bar { min-height: 66px; }
+  .fx-on .site-header.is-scrolled .brand .logo { width: 56px; }
+
+  /* دخول الواجهة الرئيسية والعناوين العليا عند فتح الصفحة */
+  .fx-on .hero-text > *,
+  .fx-on .page-hero .wrap > * { opacity: 0; transform: translateY(28px); animation: fx-rise 1s var(--ease) forwards; }
+  .fx-on .hero-text > :nth-child(2), .fx-on .page-hero .wrap > :nth-child(2) { animation-delay: .12s; }
+  .fx-on .hero-text > :nth-child(3), .fx-on .page-hero .wrap > :nth-child(3) { animation-delay: .24s; }
+  .fx-on .hero-text > :nth-child(4), .fx-on .page-hero .wrap > :nth-child(4) { animation-delay: .36s; }
+  .fx-on .hero-text > :nth-child(5) { animation-delay: .48s; }
+  @keyframes fx-rise { to { opacity: 1; transform: none; } }
+
+  /* حركة الطبقات (بارالاكس): الخريطة أبطأ من النص، والنص يخفت تدريجياً */
+  /* العناصر التي تنزلق من الجانب لا تسبب تمريراً أفقياً */
+  .fx-on main, .fx-on .site-footer { overflow-x: clip; }
+  .fx-on .hero-map svg { transform: translate3d(0, calc(var(--fx-y, 0) * 1px), 0) scale(var(--fx-s, 1)); transform-origin: 60% 40%; will-change: transform; }
+  .fx-on .hero-text { transform: translate3d(0, calc(var(--fx-ty, 0) * 1px), 0); opacity: var(--fx-o, 1); will-change: transform, opacity; }
+
+  /* ظهور العناصر عند الوصول إليها */
+  .fx-on [data-fx] {
+    opacity: 0;
+    transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease), box-shadow .4s var(--ease);
+    transition-delay: calc(var(--fx-i, 0) * 110ms);
+  }
+  .fx-on [data-fx="up"] { transform: translateY(40px); }
+  .fx-on [data-fx="soft"] { transform: translateY(18px); filter: blur(6px); }
+  .fx-on [data-fx="zoom"] { transform: translateY(24px) scale(.94); }
+  .fx-on [data-fx="side"] { transform: translateX(calc(var(--fx-dir, 1) * 64px)); }
+  .fx-on [data-fx].is-in { opacity: 1; transform: none; filter: none; }
+
+  /* خط ذهبي يُرسم تحت عناوين الأقسام */
+  .fx-on .section-head h2::after,
+  .fx-on .h-sec::after {
+    content: ""; display: block; width: 72px; height: 2px; margin-top: .9rem; background: var(--gold);
+    transform: scaleX(0); transform-origin: right center; transition: transform 1.1s var(--ease) .35s;
+  }
+  html[dir="ltr"].fx-on .section-head h2::after,
+  html[dir="ltr"].fx-on .h-sec::after { transform-origin: left center; }
+  .fx-on .is-in h2::after, .fx-on .h-sec.is-in::after { transform: scaleX(1); }
+  .fx-on .section-paper .section-head h2::after { background: var(--gold-deep); }
+
+  /* أيقونات مجالات الممارسة تدور قليلاً وهي تظهر */
+  .fx-on .practice-item .icon-box { transition: transform 1.1s var(--ease), border-color .2s, background-color .2s; transform: rotate(-90deg) scale(.6); }
+  .fx-on .practice-item.is-in .icon-box { transform: none; transition-delay: calc(var(--fx-i, 0) * 110ms + .25s), 0s, 0s; }
+
+  /* خطوات الاستشارة: الخط بين الأرقام يُرسم تباعاً */
+  .fx-on .step .step-num::after { transform: scaleX(0); transform-origin: right center; transition: transform 1.2s var(--ease); transition-delay: calc(var(--fx-i, 0) * 110ms + .45s); }
+  html[dir="ltr"].fx-on .step .step-num::after { transform-origin: left center; }
+  .fx-on .step.is-in .step-num::after { transform: scaleX(1); }
+
+  /* البطاقات ترتفع قليلاً عند المرور بالفأرة */
+  @media (hover: hover) {
+    .fx-on .branch.is-in:hover,
+    .fx-on .member.is-in:hover,
+    .fx-on .aside-box.is-in:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15, 35, 64, .12); }
+  }
+
+  /* شريط الدعوة في آخر الصفحة: إضاءة ذهبية تتحرك مع التمرير */
+  .fx-on .cta-band { position: relative; overflow: hidden; isolation: isolate; }
+  .fx-on .cta-band::before {
+    content: ""; position: absolute; inset: -40% -10%; z-index: -1; pointer-events: none;
+    background: radial-gradient(40% 60% at calc(30% + var(--fx-cta, 0) * 40%) 50%, rgba(197, 164, 109, .16), transparent 70%);
+  }
+}

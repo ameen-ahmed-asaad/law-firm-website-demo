@@ -1,0 +1,11 @@
+{
+  "name": "law-firm-website-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "موقع مكتب المثال للمحاماة — موقع ثابت ثنائي اللغة",
+  "scripts": {
+    "build": "node build.js",
+    "preview": "node build.js && node tools/serve.js"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,79 @@
+/* ============================================================
+   السمة الذهبية: نصوص ذهبية على خلفيات بلون أزرق الخريطة
+   (اللون نفسه الذي تُرسم به أرض عُمان في خريطة الصفحة الرئيسية)
+   تُضاف فقط عند goldText: true في site.config.js
+   أو في النسخة التجريبية: node build.js --preview --gold
+   كل الدرجات مختبرة للقراءة: النص ≥ 4.5:1 على كل الخلفيات
+   ============================================================ */
+:root {
+  --sky: #1E3C69;            /* خلفية الصفحة = لون أرض عُمان في الخريطة */
+  --paper: #172F56;          /* الأقسام البديلة والبطاقات المميزة (أغمق) */
+  --sky-card: #24477A;       /* البطاقات (أفتح) */
+  --field: #172F56;          /* حقول النموذج */
+  --line: rgba(197, 164, 109, .30);  /* خطوط ذهبية خفيفة */
+  --ink: #E6CB92;            /* النص الأساسي */
+  --muted: #D4B683;          /* النص الثانوي */
+  --gold-deep: #DEC088;      /* الروابط والأيقونات */
+  --on-navy: #C9AA72;        /* النص على الكحلي */
+  --on-navy-muted: #B79A68;  /* النص الثانوي على الكحلي */
+  --gold-hi: #E6CB92;        /* بدل الأبيض على الكحلي */
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 16px 34px -18px rgba(3, 10, 24, .75);
+  --sheen: linear-gradient(100deg, #F3DEAE 0%, #D4B683 40%, #EBD29E 65%, #D4B683 100%);
+}
+
+::selection { background: #C5A46D; color: #0F2340; }
+
+/* الخلفيات */
+body { background: var(--sky); }
+.facts, .branch, .aside-box:not(.navy), .member {
+  background: var(--sky-card); border-color: var(--line); box-shadow: var(--card-shadow);
+}
+.member.is-featured, .branch-details, .principles li, .notice { background: var(--paper); }
+.member.is-featured { box-shadow: none; border-color: var(--line); }
+.notice { border-color: rgba(197, 164, 109, .55); }
+.branch, .member { border-top-color: rgba(197, 164, 109, .45); }
+.branch.is-main, .member.is-featured, .branch-details.is-main { border-top-color: var(--gold); }
+.member img { background: var(--paper); }
+.practice-item .icon-box { border-color: rgba(197, 164, 109, .5); }
+.practice-item:hover .icon-box { background: var(--paper); }
+.nav-desktop .nav-sub-menu { background: var(--sky-card); }
+.nav-desktop .nav-sub-menu a:hover { background: var(--paper); color: var(--ink); }
+.cta-band { border-top: 1px solid var(--line-navy); }
+.aside-box.navy { border-color: var(--line-navy); }
+
+/* الحقول */
+.form { color-scheme: dark; }
+.field input:not([type="checkbox"]), .field select, .field textarea { background-color: var(--field); border-color: #B8945A; }
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23E6CB92' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+}
+.field ::placeholder { color: #B5A27E; }
+.req, .error { color: #FFB4A8; }
+.field [aria-invalid="true"] { border-color: #FF8A7A !important; }
+.check input { accent-color: #C5A46D; }
+
+/* ما كان أبيض على الخلفيات الكحلية يصبح ذهبياً فاتحاً */
+.site-header, .brand, .menu-toggle, .mobile-panel, .mobile-nav a,
+.nav-desktop a:hover, .nav-desktop button.nav-sub-toggle:hover, .nav-desktop a[aria-current="page"],
+.lang-link:hover, .hero, .hero-meta a:hover, .cta-band, .page-hero, .breadcrumbs a:hover,
+.aside-box.navy, .aside-call a, .footer-branches strong, .btn-line, .btn-navy, .prose .btn-navy { color: var(--gold-hi); }
+.btn-navy { border-color: var(--line-navy); }
+.map-city .name { fill: var(--gold-hi); }
+.map-city:hover .name, .map-city:focus-visible .name { fill: #F3DEAE; }
+
+/* لمعة ذهبية على كل العناوين */
+h1, h2, h3, .brand-name {
+  background-image: var(--sheen);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.brand-name small { -webkit-text-fill-color: var(--on-navy-muted); color: var(--on-navy-muted); }
+
+/* الروابط داخل العناوين: نُبقي خط التمرير ظاهراً */
+.practice-item:hover h3 a { text-decoration-color: var(--gold-deep); }
+.qa summary:hover h3 { filter: brightness(1.12); }
+
+/* المتصفحات التي لا تدعم القص على النص: لون ذهبي ثابت */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1, h2, h3, .brand-name { background-image: none; -webkit-text-fill-color: currentColor; color: var(--gold-hi); }
+}
